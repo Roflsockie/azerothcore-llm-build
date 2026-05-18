@@ -13,26 +13,26 @@ jobs:
         with:
           repository: mod-playerbots/azerothcore-wotlk
           ref: Playerbot
-          path: ac
+          path: a
 
       - name: Checkout mod-playerbots
         uses: actions/checkout@v4
         with:
           repository: mod-playerbots/mod-playerbots
-          path: ac/modules/mod-playerbots
+          path: a/modules/mod-playerbots
 
       - name: Checkout mod-llm-chatter
         uses: actions/checkout@v4
         with:
           repository: Hokken/mod-llm-chatter
-          path: ac/modules/mod-llm-chatter
+          path: a/modules/mod-llm-chatter
 
       - name: ccache
         uses: hendrikmuhs/ccache-action@v1.2.13
 
       - name: Install dependencies
         shell: bash
-        working-directory: ac
+        working-directory: a
         env:
           CONTINUOUS_INTEGRATION: true
         run: |
@@ -40,21 +40,23 @@ jobs:
 
       - name: Build
         shell: bash
-        working-directory: ac
+        working-directory: a
         run: |
           export CTOOLS_BUILD=all
+          export AC_PATH_SOURCE="."
+          export AC_PATH_BUILD="./b"
           ./acore.sh compiler build
 
       - name: Upload server binaries
         uses: actions/upload-artifact@v4
         with:
           name: azerothcore-llm-chatter
-          path: ac/env/dist/
+          path: a/env/dist/
           retention-days: 30
 
       - name: Upload Python bridge
         uses: actions/upload-artifact@v4
         with:
           name: llm-chatter-bridge
-          path: ac/modules/mod-llm-chatter/tools/
+          path: a/modules/mod-llm-chatter/tools/
           retention-days: 30
